@@ -3,7 +3,6 @@ import { getToken, clearToken } from "./auth.storage";
 
 export const api = axios.create({
   baseURL: process.env.EXPO_PUBLIC_BASE_URL,
-  //   baseURL: "https://witb-backend.onrender.com",
   timeout: 10000,
 });
 
