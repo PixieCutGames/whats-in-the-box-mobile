@@ -1,5 +1,6 @@
 {
   "expo": {
+    "scheme": "witb",
     "name": "whats-in-the-box-mobile",
     "slug": "whats-in-the-box-mobile",
     "version": "1.0.0",
@@ -13,7 +14,11 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "associatedDomains": [
+        "applinks:whats-in-the-box-fe.vercel.app",
+        "applinks:whats-in-the-box.app"
+      ]
     },
     "android": {
       "adaptiveIcon": {
@@ -21,7 +26,29 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "https",
+              "host": "whats-in-the-box-fe.vercel.app"
+            },
+            {
+              "scheme": "https",
+              "host": "whats-in-the-box.app"
+            },
+            {
+              "scheme": "witb"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"

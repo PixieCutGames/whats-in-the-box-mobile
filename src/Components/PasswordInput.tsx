@@ -2,16 +2,18 @@ import { Control, Controller, FieldValues } from "react-hook-form";
 import { Pressable, TextInput, TextInputProps, View } from "react-native";
 import { useTheme } from "../theme/useTheme";
 import { Eye, EyeOff } from "lucide-react-native";
-import { ComponentPropsWithRef, useState } from "react";
+import { useState } from "react";
 
 type PasswordInputProps = {
   control: Control<any>;
   hasError: boolean;
   ref: React.Ref<TextInput>;
+  name: string;
 };
 function PasswordInput({
   control,
   hasError,
+  name,
   ...props
 }: PasswordInputProps & TextInputProps) {
   const { colors } = useTheme();
@@ -20,7 +22,7 @@ function PasswordInput({
     <View>
       <Controller
         control={control}
-        name="password"
+        name={name}
         render={({ field }) => (
           <View
             style={{

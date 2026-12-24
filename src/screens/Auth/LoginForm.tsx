@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { EyeOff, Eye } from "lucide-react-native";
 import { useTheme } from "../../theme/useTheme";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -35,7 +34,6 @@ function LoginForm({ navigation, scrollToInput }: LoginFormProps) {
   const { colors } = useTheme();
   const { login } = useAuth();
 
-  const [showPassword, setShowPassword] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -56,10 +54,10 @@ function LoginForm({ navigation, scrollToInput }: LoginFormProps) {
       setSubmitError(null);
       setLoading(true);
       await login(values.email, values.password);
-    } catch (err: any) {
-      console.log(err);
 
-      setSubmitError(err?.response?.data?.message || "Login failed");
+      navigation.navigate("Home");
+    } catch (err: any) {
+      setSubmitError("Wrong username or password");
     } finally {
       setLoading(false);
     }
@@ -93,10 +91,7 @@ function LoginForm({ navigation, scrollToInput }: LoginFormProps) {
       </Text>
 
       {submitError && (
-        <FormErrors
-          title="Authentication Failed"
-          message="Wrong username or password"
-        />
+        <FormErrors title="Authentication Failed" message={submitError} />
       )}
 
       {/* EMAIL */}
@@ -139,6 +134,7 @@ function LoginForm({ navigation, scrollToInput }: LoginFormProps) {
         Password
       </Text>
       <PasswordInput
+        name="password"
         control={control}
         hasError={!!errors.password}
         ref={passwordRef}

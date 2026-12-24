@@ -20,7 +20,7 @@ api.interceptors.request.use(async (config) => {
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
-    console.log(error);
+    console.log(JSON.stringify(error.response));
 
     // Handle 401 globally
     if (error?.response?.status === 401) {

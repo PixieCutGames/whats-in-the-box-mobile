@@ -1,5 +1,5 @@
 import React, { createContext, useEffect, useState } from "react";
-import { loginApi, getCurrentUserApi } from "./auth.api";
+import { loginApi, getCurrentUserApi, registerApi } from "./auth.api";
 import { saveToken, clearToken, getToken } from "./auth.storage";
 
 type User = {
@@ -14,6 +14,11 @@ type AuthContextType = {
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
+  registerUser: (
+    name: string,
+    email: string,
+    password: string
+  ) => Promise<void>;
 };
 
 export const AuthContext = createContext<AuthContextType>({
@@ -22,6 +27,7 @@ export const AuthContext = createContext<AuthContextType>({
   login: async () => {},
   logout: async () => {},
   refreshUser: async () => {},
+  registerUser: async () => {},
 });
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -46,7 +52,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = async (email: string, password: string) => {
     const data = await loginApi(email, password);
-    console.log(data);
 
     await saveToken(data.token);
     const userData = await getCurrentUserApi();
@@ -63,8 +68,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(userData);
   };
 
+  const registerUser = async (
+    name: string,
+    email: string,
+    password: string
+  ) => {
+    // Implement registration logic here
+    await registerApi({ name, email, password });
+  };
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, refreshUser }}>
+    <AuthContext.Provider
+      value={{ user, loading, login, logout, refreshUser, registerUser }}
+    >
       {children}
     </AuthContext.Provider>
   );
